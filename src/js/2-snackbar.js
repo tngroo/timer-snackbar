@@ -13,23 +13,23 @@ form.addEventListener("submit", (event) => {
     const result = new Promise((resolve, reject) => {
         setTimeout(() => {
             if (state === "fulfilled") {
-                resolve();
+                resolve(delay);
             } else {
-                reject();
+                reject(delay);
             }
         }, delay);
     });
 
 
     result
-        .then(() => {
+        .then((delay) => {
             iziToast.success({
                 title: "Success",
                 message: `✅ Fulfilled promise in ${delay}ms`
                 ,
             });
         })
-        .catch(() => {
+        .catch((delay) => {
             iziToast.error({
                 title: "Error",
                 message: `❌ Rejected promise in ${delay}ms`

@@ -20,7 +20,8 @@ const options = {
         const pickedDate = selectedDates[0];
         const now = new Date();
 
-    if (pickedDate <= now) {
+        if (pickedDate <= now) {
+        startBtn.disabled = true;
         iziToast.error({
             title: 'Error',
             message: 'Please choose a date in the future',
@@ -41,8 +42,17 @@ const tik = document.querySelector(".timer");
 
 class Timer {
     constructor() {
-    
+    this.daysEl = document.querySelector('[data-days]');
+    this.hoursEl = document.querySelector('[data-hours]');
+    this.minutesEl = document.querySelector('[data-minutes]');
+    this.secondsEl = document.querySelector('[data-seconds]');
     }
+    updateTimer({ days, hours, minutes, seconds }) {
+    this.daysEl.textContent = days.toString().padStart(2, '0');
+    this.hoursEl.textContent = hours.toString().padStart(2, '0');
+    this.minutesEl.textContent = minutes.toString().padStart(2, '0');
+    this.secondsEl.textContent = seconds.toString().padStart(2, '0');
+  }
     
     start() {
         if (!userSelectedDate) {
@@ -60,12 +70,12 @@ class Timer {
             input.disabled = false;
             startBtn.disabled = true;
 
-            clearInterval(timerId);
+                clearInterval(timerId);
+                this.updateTimer({ days: 0, hours: 0, minutes: 0, seconds: 0 });
             return;
             }
             const time = this.convertMs(deltaTime);
             console.log(time);
-            tik.innerHTML = `${time.days} : ${time.hours} : ${time.minutes} : ${time.seconds}`;
         }, 1000)
     }
     convertMs(ms) {
@@ -78,7 +88,7 @@ class Timer {
   const hours = this.pad(Math.floor((ms % day) / hour));
   const minutes = this.pad(Math.floor(((ms % day) % hour) / minute));
   const seconds = this.pad(Math.floor((((ms % day) % hour) % minute) / second));
-
+ this.updateTimer({ days, hours, minutes, seconds });
   return { days, hours, minutes, seconds };
 }
 
