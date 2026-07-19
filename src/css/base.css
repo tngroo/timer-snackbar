@@ -30,3 +30,54 @@ main {
 main:has(.back-link) {
   text-align: center;
 }
+ button{
+  width: 100px;
+  height: 30px;
+ }
+
+ input {
+  width: 200px;
+  height: 30px;
+  font-size: 16px;
+  padding: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;}
+
+  .timer {
+    display: flex;
+    gap: 10px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .timer-container{
+    display: flex;
+    gap: 10px;
+    justify-content: left;
+    align-items: left;
+    margin-top: 20px;
+  }
+
+  button[type="submit"] {
+    margin: 10px 0;
+    width: 290px;
+    height: 50px;
+    font-size: 16px;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #f0f0f0;
+    cursor: pointer;
+  }
+
+  input[type="radio"]{
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+  }
+    fieldset {
+      max-width: 260px;
+    }
